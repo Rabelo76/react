@@ -1,0 +1,552 @@
+/* Fontes: Unbounded nos títulos e Manrope nos textos */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@600;800&display=swap');
+
+/* Cores usadas no site todo (vermelho do Zero e ciano do espaço) */
+:root {
+  --fundo: #0a0e1a;
+  --superficie: #121829;
+  --linha: #232b45;
+  --texto: #eef1f8;
+  --suave: #9aa4c0;
+  --vermelho: #ff3b4e;
+  --ciano: #38d3f5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  background-color: var(--fundo);
+  color: var(--texto);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Unbounded', 'Segoe UI', Arial, sans-serif;
+  line-height: 1.15;
+  margin: 0;
+}
+
+a {
+  color: var(--ciano);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Largura padrão do conteúdo */
+.conteudo {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Nome e títulos: texto preto com contorno branco */
+.contorno {
+  color: #000000;
+  -webkit-text-stroke: 4px #ffffff;
+  paint-order: stroke fill;
+}
+
+/* Topo fixo com efeito de vidro */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo-conteudo {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  text-decoration: none;
+  -webkit-text-stroke: 3px #ffffff;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+}
+
+.menu-link {
+  margin-right: 28px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--suave);
+  text-decoration: none;
+}
+
+.menu-link:hover {
+  color: var(--texto);
+}
+
+/* Botões */
+.botao {
+  display: inline-block;
+  padding: 14px 28px;
+  background-color: var(--vermelho);
+  color: #0a0e1a;
+  border: 2px solid var(--vermelho);
+  border-radius: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+  background-color: #ff5a69;
+  border-color: #ff5a69;
+}
+
+.botao-pequeno {
+  padding: 8px 20px;
+  font-size: 15px;
+}
+
+.botao-secundario {
+  background-color: transparent;
+  color: var(--texto);
+  border-color: var(--linha);
+}
+
+.botao-secundario:hover {
+  background-color: var(--superficie);
+  border-color: var(--suave);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.botoes-centro {
+  justify-content: center;
+}
+
+/* Apresentação */
+.apresentacao {
+  padding: 110px 0 80px 0;
+  background: radial-gradient(circle at 15% 0%, rgba(255, 59, 78, 0.16), transparent 55%);
+}
+
+.chamada {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  color: var(--suave);
+}
+
+.apresentacao h1 {
+  font-size: clamp(2.6rem, 11vw, 9rem);
+  font-weight: 800;
+  -webkit-text-stroke: 6px #ffffff;
+}
+
+.apresentacao-base {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.apresentacao-texto {
+  max-width: 520px;
+}
+
+.apresentacao-texto p {
+  margin: 0;
+  color: var(--suave);
+}
+
+.apresentacao-texto .cargo {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+/* Faixa em movimento com as habilidades */
+.faixa {
+  overflow: hidden;
+  padding: 22px 0;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+
+.faixa-trilho {
+  display: flex;
+  width: max-content;
+  animation: rolar 30s linear infinite;
+}
+
+.faixa-item {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--suave);
+  white-space: nowrap;
+}
+
+/* Losango entre as palavras */
+.faixa-item::after {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 40px;
+  background-color: var(--ciano);
+  transform: rotate(45deg);
+}
+
+@keyframes rolar {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Seções */
+.secao {
+  padding: 100px 0 0 0;
+  scroll-margin-top: 40px;
+}
+
+.secao-titulo {
+  margin-bottom: 48px;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+}
+
+/* Sobre mim */
+.sobre {
+  display: flex;
+  justify-content: space-between;
+  gap: 56px;
+}
+
+.sobre-texto {
+  width: 55%;
+  font-size: 20px;
+  color: var(--suave);
+}
+
+.sobre-texto p {
+  margin: 0 0 20px 0;
+}
+
+.sobre-lista {
+  width: 38%;
+  margin: 0;
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  padding: 8px 28px;
+}
+
+.sobre-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.sobre-item:last-child {
+  border-bottom: none;
+}
+
+.sobre-item dt {
+  font-size: 15px;
+  color: var(--suave);
+}
+
+.sobre-item dd {
+  margin: 2px 0 0 0;
+  font-weight: 700;
+}
+
+/* Habilidades por área */
+.grupos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.grupo {
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.grupo h3 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.grupo ul,
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.grupo li,
+.tecnologias li {
+  padding: 4px 14px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background-color: var(--fundo);
+  color: var(--ciano);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Projetos: texto de um lado e janela de navegador do outro */
+.projeto {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 64px;
+  align-items: center;
+  margin-bottom: 100px;
+}
+
+.projeto-inverso .projeto-texto {
+  order: 2;
+}
+
+.projeto-texto h3 {
+  margin-bottom: 16px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.projeto-texto p {
+  margin: 0 0 20px 0;
+  color: var(--suave);
+}
+
+.tecnologias {
+  margin-bottom: 28px;
+}
+
+/* Janela de navegador */
+.navegador {
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.navegador-barra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.ponto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--linha);
+}
+
+.endereco {
+  flex: 1;
+  margin-left: 12px;
+  padding: 2px 14px;
+  background-color: var(--fundo);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--suave);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.navegador-tela {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 16 / 10;
+}
+
+.navegador-tela img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Bloco colorido enquanto o projeto não tem imagem */
+.navegador-tela span {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.tela-0 {
+  background: linear-gradient(135deg, #3a0f1a, #8a1b2c);
+}
+
+.tela-1 {
+  background: linear-gradient(135deg, #0d2540, #15608f);
+}
+
+.tela-2 {
+  background: linear-gradient(135deg, #1d1f3d, #4a3a8a);
+}
+
+/* Chamada para ver mais projetos */
+.mais-projetos {
+  text-align: center;
+}
+
+.mais-projetos p {
+  margin: 0 0 20px 0;
+  color: var(--suave);
+}
+
+/* Contato */
+.contato {
+  text-align: center;
+  padding: 80px 24px;
+  border: 1px solid var(--linha);
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 59, 78, 0.18), transparent 60%), var(--superficie);
+}
+
+.contato .secao-titulo {
+  margin-bottom: 24px;
+}
+
+.contato-frase {
+  margin: 0;
+  font-family: 'Unbounded', sans-serif;
+  font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.contato-texto {
+  margin: 16px 0 32px 0;
+  color: var(--suave);
+}
+
+.email {
+  margin: 28px 0 0 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Rodapé */
+.rodape {
+  margin-top: 100px;
+  padding: 28px 0;
+  border-top: 1px solid var(--linha);
+  font-size: 15px;
+  color: var(--suave);
+}
+
+.rodape-conteudo {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rodape p {
+  margin: 0;
+}
+
+/* Tablet e celular */
+@media (max-width: 860px) {
+  body {
+    font-size: 17px;
+  }
+
+  /* No celular o menu mostra só o botão de contato */
+  .menu-link {
+    display: none;
+  }
+
+  .apresentacao {
+    padding: 70px 0 56px 0;
+  }
+
+  .secao {
+    padding-top: 72px;
+  }
+
+  .sobre {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .sobre-texto,
+  .sobre-lista {
+    width: auto;
+  }
+
+  .projeto {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-bottom: 72px;
+  }
+
+  .projeto-inverso .projeto-texto {
+    order: 0;
+  }
+
+  .contato {
+    padding: 56px 20px;
+  }
+}
+
+/* Respeita quem prefere sem movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .faixa-trilho {
+    animation: none;
+  }
+
+  .botao {
+    transition: none;
+  }
+}
